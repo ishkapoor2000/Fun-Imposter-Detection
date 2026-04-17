@@ -1,8 +1,13 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "-DvqkacV4PUChjkCh3uXB"
 uri = "file://artifacts/mobile/assets/images/icon.png"
 type = "image"
 title = "imposter words app icon"
+
+[[outputs]]
+id = "O4IZGmBMWrZP0nQFqNI42"
+uri = "file://IMPOSTER_WORDS_RECREATION_PROMPT.md"
+type = "text"
+title = "Imposter Words — Full Recreation Prompt"
