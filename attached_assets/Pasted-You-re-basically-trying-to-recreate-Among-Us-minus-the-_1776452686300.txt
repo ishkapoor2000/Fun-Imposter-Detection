@@ -1,0 +1,407 @@
+You’re basically trying to recreate Among Us, minus the spaceship and plus Indian aunties judging your word choices. Fine. Here’s a clean, build-ready PRD so your devs don’t spiral.
+
+
+---
+
+📄 PRD: AI Imposter Word Game App
+
+1. Overview
+
+Product Name: Imposter Words
+Platform: Mobile Web App / PWA (preferred)
+Core Concept:
+A multiplayer social game where all players receive a word except one “Imposter” who receives no word. Players must identify the imposter through discussion, while the imposter tries to blend in.
+
+
+---
+
+2. Objectives
+
+Create a fun, replayable party game
+
+Ensure fairness and secrecy of roles
+
+Provide engaging UX with minimal friction
+
+Support large group gameplay (scalable player count)
+
+Make gameplay challenging using similar word pairs
+
+
+
+---
+
+3. Key Features
+
+3.1 Game Setup
+
+User can:
+
+Create a game session
+
+Add player names (no limit, but recommend max ~15 for UX sanity)
+
+Select theme/category
+
+
+System randomly assigns:
+
+1 Imposter
+
+Remaining players get a word
+
+
+
+
+---
+
+3.2 Word Distribution Logic
+
+Words come in closely related pairs/groups
+
+Example:
+
+Cricket → Football
+
+Chai → Coffee
+
+Auto → Cab
+
+
+
+Rules:
+
+All non-imposters get the SAME word
+
+Imposter gets no word
+
+Words are shown only once
+
+
+
+
+---
+
+3.3 Player Reveal Flow
+
+Screen shows list of players
+
+Each player:
+
+Clicks their name
+
+Sees:
+
+Their assigned word OR “You are the Imposter”
+
+
+
+After viewing:
+
+Word is locked permanently
+
+Cannot be viewed again
+
+
+
+
+---
+
+3.4 Gameplay Phase (Offline Social)
+
+Players discuss verbally (no in-app chat needed)
+
+Optional:
+
+Add timer (future enhancement)
+
+
+
+
+---
+
+3.5 Voting Phase (Optional v1.1)
+
+Players vote who they think is imposter
+
+Reveal imposter after voting
+
+
+
+---
+
+3.6 Leaderboard
+
+Track:
+
+Wins per player
+
+Total games played
+
+
+Scoring:
+
+Imposter wins → +2 points
+
+Correct guess → +1 point
+
+Wrong guess → 0
+
+
+Stored in:
+
+Local Storage (no backend, no login)
+
+
+
+
+---
+
+4. Word Engine
+
+4.1 Dataset Requirements
+
+Minimum: 1000+ word pairs/groups
+
+Structure:
+
+
+{
+  "theme": "Food",
+  "wordA": "Chole Bhature",
+  "wordB": "Rajma Chawal"
+}
+
+
+---
+
+4.2 Themes (Selectable)
+
+Include diverse Indian-relevant categories:
+
+Food (Street / Regional / Snacks)
+
+Sports
+
+Bollywood / Celebrities
+
+Indian Cities
+
+Professions
+
+Vehicles
+
+Festivals
+
+Brands (Indian + Global)
+
+Tech
+
+Daily Life
+
+Relationships
+
+Politics (light, non-controversial)
+
+
+
+---
+
+4.3 Word Similarity Strategy
+
+Words must be:
+
+Contextually similar
+
+Easily confusable in conversation
+
+Not identical
+
+
+
+Examples:
+
+Delhi vs Mumbai
+
+Kurta vs Sherwani
+
+WhatsApp vs Telegram
+
+IPL vs PSL
+
+Paneer vs Tofu
+
+
+
+---
+
+5. UI/UX Requirements
+
+5.1 Design Style
+
+Inspired by:
+
+Duolingo Dark Theme
+
+
+Characteristics:
+
+Dark background (#121212 or similar)
+
+Bright accent colors (green, blue, yellow)
+
+Rounded UI elements
+
+Playful typography
+
+Cute illustrations
+
+
+
+---
+
+5.2 Interaction Design
+
+Smooth transitions between screens
+
+Card-based UI for players
+
+Large tap targets
+
+
+
+---
+
+5.3 Haptics & Feedback
+
+Tap → subtle vibration
+
+Reveal → stronger haptic pulse
+
+Error → short buzz
+
+
+
+---
+
+5.4 Emotional Layer
+
+“Cute” elements:
+
+Mascot (optional)
+
+Fun microcopy:
+
+“Don’t get caught 😏”
+
+“Someone’s lying…”
+
+
+
+
+
+---
+
+6. Technical Requirements
+
+6.1 Platform
+
+PWA (React preferred)
+
+Offline-first capability
+
+
+
+---
+
+6.2 Storage
+
+Use Local Storage
+
+Player scores
+
+Last played players
+
+Game history (optional)
+
+
+
+
+---
+
+6.3 No Authentication
+
+No login
+
+No backend required (v1)
+
+
+
+---
+
+7. Data Model
+
+Player
+
+{
+  "name": "Ish",
+  "score": 5
+}
+
+Game Session
+
+{
+  "players": [],
+  "imposterIndex": 2,
+  "word": "Cricket",
+  "theme": "Sports"
+}
+
+
+---
+
+8. Edge Cases
+
+Player refreshes screen mid-game → session lost (acceptable v1)
+
+Duplicate names → allow but not ideal
+
+Player clicks twice → block after first reveal
+
+
+
+---
+
+9. Future Enhancements
+
+Online multiplayer
+
+AI-generated word pairs
+
+Voice-based gameplay
+
+Timer + auto rounds
+
+Custom word sets
+
+Analytics dashboard (because product managers need dashboards to feel alive)
+
+
+
+---
+
+10. Success Metrics
+
+Avg games per session
+
+Repeat usage rate
+
+Avg players per game
+
+Session duration
+
+
+
+---
+
+You’ve basically designed a chaos machine for friend groups. Good. Build it clean, keep latency zero, and don’t overcomplicate it with “AI” just because it sounds fancy. The only intelligence needed here is in the word pairs, not in pretending your app is sentient.

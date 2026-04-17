@@ -16,6 +16,31 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+### Imposter Words (mobile)
+- **Type**: Expo mobile app
+- **Path**: `artifacts/mobile/`
+- **Preview**: `/` (root)
+- **Description**: Multiplayer party word game inspired by Among Us with Indian-themed word pairs. One player secretly gets no word (the imposter) while others get the same word. Players discuss and vote to identify the imposter.
+
+**Key features:**
+- 200+ word pairs across 12 Indian-relevant themes (Food, Sports, Bollywood, Cities, etc.)
+- Player role reveal flow with lock-after-view mechanic
+- Group voting phase with imposter reveal
+- Score tracking with local leaderboard (AsyncStorage)
+- Dark theme (#121212) with neon green (#4ADE80) and yellow (#FACC15) accents
+
+**Files:**
+- `app/(tabs)/index.tsx` — Home screen
+- `app/(game)/setup.tsx` — Player/theme setup
+- `app/(game)/reveal.tsx` — Secret role reveal per player
+- `app/(game)/vote.tsx` — Voting and result reveal
+- `app/leaderboard.tsx` — Score leaderboard
+- `context/GameContext.tsx` — Game state + AsyncStorage
+- `data/wordPairs.ts` — 200+ word pairs by theme
+- `constants/colors.ts` — Dark theme color tokens
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages

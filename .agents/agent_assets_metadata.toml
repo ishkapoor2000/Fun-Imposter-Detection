@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "-DvqkacV4PUChjkCh3uXB"
+uri = "file://artifacts/mobile/assets/images/icon.png"
+type = "image"
+title = "imposter words app icon"
