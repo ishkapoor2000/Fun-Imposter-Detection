@@ -1,0 +1,84 @@
+Enhance the existing Imposter Word Game with the following changes and logic:
+
+1. Imposter Anonymity:
+
+- Do NOT explicitly tell any player that they are the Imposter during the reveal phase.
+- All players should see a word when they click their name.
+- For the Imposter, show a decoy word that is closely related but NOT the actual group word.
+- Ensure the decoy word is from the same pair/group but different from the main word.
+- This keeps the Imposter uncertain and maintains anonymity until voting.
+
+2. Multi-Round Gameplay:
+
+- Allow continuous gameplay across multiple rounds within the same session.
+- Do NOT reset players between rounds.
+- Maintain a persistent player list and cumulative scores.
+- After each round:
+  - Show results (who was the imposter, votes, outcome)
+  - Provide a “Next Round” CTA
+- Randomly reassign roles and words each round.
+
+3. Voting System:
+
+- Each player votes for 1 player they suspect is the Imposter.
+- Voting is mandatory for all players.
+- After voting:
+  - Reveal vote distribution
+  - Reveal actual Imposter
+
+4. Scoring Algorithm:
+   Design a fair, replayable scoring system:
+
+Base Rules:
+
+- If Imposter is NOT caught (majority vote incorrect):
+  
+  - Imposter gets +3 points
+  - All other players get 0
+
+- If Imposter is correctly identified (majority vote correct):
+  
+  - Each player who voted for the Imposter gets +2 points
+  - Imposter gets 0
+
+- Bonus Mechanics:
+  
+  - If votes are split evenly (tie):
+    
+    - No one gets points except Imposter gets +1 (for surviving confusion)
+  
+  - If ALL non-imposters correctly vote the Imposter:
+    
+    - Each correct voter gets +3 (perfect round bonus)
+  
+  - If Imposter receives zero votes:
+    
+    - Imposter gets +4 (stealth bonus)
+
+5. Leaderboard:
+
+- Maintain cumulative scores across rounds.
+- Sort leaderboard in descending order of score.
+- Persist leaderboard using local storage.
+- Show leaderboard after every round and at session end.
+
+6. Word Engine Adjustment:
+
+- Always select a word pair/group.
+- Assign:
+  - Majority → Word A
+  - Imposter → Word B (decoy)
+- Ensure both words are highly similar in context.
+
+7. UX Safeguards:
+
+- Once a player views their word, it cannot be accessed again.
+- Prevent duplicate voting.
+- Ensure smooth transition between:
+  Reveal → Discussion → Voting → Results → Next Round
+
+8. Constraints:
+
+- No login or backend.
+- Entire state managed locally (in-memory + local storage).
+- Keep UI consistent with Duolingo-style dark theme and playful interactions.
