@@ -43,27 +43,27 @@ All colours are defined in `constants/colors.ts` as a single object. The app is 
 ```ts
 const colors = {
   light: {
-    background: "#121212",       // near-black page background
-    foreground: "#F1F5F9",       // primary text (near white)
-    card: "#1E1E1E",             // card/surface background
-    cardForeground: "#F1F5F9",
-    primary: "#4ADE80",          // neon green — main accent, buttons, highlights
-    primaryForeground: "#0a0a0a",// text on primary buttons (black on green)
-    secondary: "#2A2A2A",        // subtle background for inactive chips, rows
-    secondaryForeground: "#A1A1AA",
-    muted: "#2A2A2A",
-    mutedForeground: "#71717A",  // grey for labels, hints, secondary text
-    accent: "#FACC15",           // yellow — used for leaderboard, round badges, reveal button
-    accentForeground: "#0a0a0a",
-    destructive: "#EF4444",      // red — used for trash/reset icon
-    destructiveForeground: "#ffffff",
-    border: "#2A2A2A",
-    input: "#2A2A2A",
-    imposter: "#EF4444",         // red — used for imposter reveals, decoy word, imposter escape
-    player: "#4ADE80",
-    theme1: "#818CF8",           // indigo (unused in UI, available)
-    theme2: "#FB923C",           // orange (unused in UI, available)
-    theme3: "#34D399",           // teal (unused in UI, available)
+	background: "#121212",       // near-black page background
+	foreground: "#F1F5F9",       // primary text (near white)
+	card: "#1E1E1E",             // card/surface background
+	cardForeground: "#F1F5F9",
+	primary: "#4ADE80",          // neon green — main accent, buttons, highlights
+	primaryForeground: "#0a0a0a",// text on primary buttons (black on green)
+	secondary: "#2A2A2A",        // subtle background for inactive chips, rows
+	secondaryForeground: "#A1A1AA",
+	muted: "#2A2A2A",
+	mutedForeground: "#71717A",  // grey for labels, hints, secondary text
+	accent: "#FACC15",           // yellow — used for leaderboard, round badges, reveal button
+	accentForeground: "#0a0a0a",
+	destructive: "#EF4444",      // red — used for trash/reset icon
+	destructiveForeground: "#ffffff",
+	border: "#2A2A2A",
+	input: "#2A2A2A",
+	imposter: "#EF4444",         // red — used for imposter reveals, decoy word, imposter escape
+	player: "#4ADE80",
+	theme1: "#818CF8",           // indigo (unused in UI, available)
+	theme2: "#FB923C",           // orange (unused in UI, available)
+	theme3: "#34D399",           // teal (unused in UI, available)
   },
   radius: 16,
 };
@@ -86,30 +86,30 @@ All text uses the Inter font family loaded via `@expo-google-fonts/inter`. Never
 ```
 artifacts/mobile/
   app/
-    _layout.tsx               ← Root layout with all providers
-    (tabs)/
-      _layout.tsx             ← Tab bar (single tab: Home)
-      index.tsx               ← Home screen
-    (game)/
-      _layout.tsx             ← Game stack layout (headerShown: false)
-      setup.tsx               ← Player setup and theme selection
-      reveal.tsx              ← Per-player private word reveal
-      vote.tsx                ← Voting + results
-    leaderboard.tsx           ← Persistent leaderboard
+	_layout.tsx               ← Root layout with all providers
+	(tabs)/
+	  _layout.tsx             ← Tab bar (single tab: Home)
+	  index.tsx               ← Home screen
+	(game)/
+	  _layout.tsx             ← Game stack layout (headerShown: false)
+	  setup.tsx               ← Player setup and theme selection
+	  reveal.tsx              ← Per-player private word reveal
+	  vote.tsx                ← Voting + results
+	leaderboard.tsx           ← Persistent leaderboard
   components/
-    Confetti.tsx              ← Pure Animated API confetti (60 particles)
-    ErrorBoundary.tsx         ← Simple error boundary wrapper
+	Confetti.tsx              ← Pure Animated API confetti (60 particles)
+	ErrorBoundary.tsx         ← Simple error boundary wrapper
   context/
-    GameContext.tsx           ← All game state and logic
+	GameContext.tsx           ← All game state and logic
   data/
-    wordPairs.ts              ← 225 Indian-themed word pairs
+	wordPairs.ts              ← 225 Indian-themed word pairs
   constants/
-    colors.ts                 ← Design tokens
+	colors.ts                 ← Design tokens
   hooks/
-    useColors.ts              ← Returns colors.light from constants
+	useColors.ts              ← Returns colors.light from constants
   assets/
-    images/
-      icon.png                ← App icon (an Among Us-style green character with a mask)
+	images/
+	  icon.png                ← App icon (an Among Us-style green character with a mask)
 ```
 
 ---
@@ -436,17 +436,17 @@ Each player card:
 - Contains a `ScrollView` (full page scroll)
 - **Result header:**
   - Icon (80×80, borderRadius 40):
-    - Caught: `backgroundColor: colors.primary + "30"`, `Feather name="shield"`, size 36, `colors.primary`
-    - Escaped: `backgroundColor: colors.imposter + "30"`, `Feather name="alert-triangle"`, size 36, `colors.imposter`
+	- Caught: `backgroundColor: colors.primary + "30"`, `Feather name="shield"`, size 36, `colors.primary`
+	- Escaped: `backgroundColor: colors.imposter + "30"`, `Feather name="alert-triangle"`, size 36, `colors.imposter`
   - Title: "Imposter Caught!" or "Imposter Escaped!" — 30px, `Inter_700Bold`, white, centered
   - Subtitle: Caught → "The crew wins this round." / Escaped → "{imposterName} fooled everyone." — 15px, `rgba(255,255,255,0.55)`, centered
   - Imposter reveal pill:
-    - Caught: `backgroundColor: colors.primary + "20"`, text `colors.primary`
-    - Escaped: `backgroundColor: colors.imposter + "20"`, text `colors.imposter`
-    - Text: "{imposterName} was the Imposter" — `Inter_700Bold`, 18px
+	- Caught: `backgroundColor: colors.primary + "20"`, text `colors.primary`
+	- Escaped: `backgroundColor: colors.imposter + "20"`, text `colors.imposter`
+	- Text: "{imposterName} was the Imposter" — `Inter_700Bold`, 18px
   - Two side-by-side word boxes (`backgroundColor: "rgba(255,255,255,0.07)"`, `borderRadius: 14`, `paddingHorizontal: 20`, `paddingVertical: 14`, `flex: 1`):
-    - Left: label "CREW WORD" (11px, `rgba(255,255,255,0.35)`, uppercase, letterSpacing 1.5), value = `currentSession.word` (22px, `Inter_700Bold`, white)
-    - Right: label "DECOY WORD", value = `currentSession.imposterWord` in `colors.imposter` (red)
+	- Left: label "CREW WORD" (11px, `rgba(255,255,255,0.35)`, uppercase, letterSpacing 1.5), value = `currentSession.word` (22px, `Inter_700Bold`, white)
+	- Right: label "DECOY WORD", value = `currentSession.imposterWord` in `colors.imposter` (red)
 
 - **Vote distribution section:**
   - Section header: "VOTE DISTRIBUTION" (12px, `rgba(255,255,255,0.4)`, uppercase)
@@ -513,10 +513,10 @@ Created once with `useRef` (not recreated on re-render). When `active` becomes t
 2. For each particle, build an `Animated.sequence`:
    - `Animated.delay(Math.random() * 600)` — staggered start 0–600ms
    - `Animated.parallel`:
-     - Y: fall to `height + 40`, duration 1800–3000ms
-     - X: drift by `(Math.random() - 0.5) * 120` — slight horizontal drift
-     - Rotate: spin to `±720` degrees (random direction)
-     - Opacity: `Animated.sequence([Animated.delay(duration * 0.7), Animated.timing(opacity, { toValue: 0, duration: duration * 0.3 })])` — fade out in the last 30% of flight
+	 - Y: fall to `height + 40`, duration 1800–3000ms
+	 - X: drift by `(Math.random() - 0.5) * 120` — slight horizontal drift
+	 - Rotate: spin to `±720` degrees (random direction)
+	 - Opacity: `Animated.sequence([Animated.delay(duration * 0.7), Animated.timing(opacity, { toValue: 0, duration: duration * 0.3 })])` — fade out in the last 30% of flight
 3. Start all 60 with `Animated.stagger(10, animations)` — 10ms between each
 4. Cleanup: stop all animations on `active = false`
 
@@ -561,12 +561,12 @@ All animations use `useNativeDriver: true` for performance.
 ```
 Home (tabs/index)
   → Setup (game/setup)          [router.push]
-    → Reveal (game/reveal)       [router.push]
-      → Vote (game/vote)         [router.push]
-        → Reveal (next round)    [router.replace — not push, prevents back-stack buildup]
-        → Home                   [router.replace]
+	→ Reveal (game/reveal)       [router.push]
+	  → Vote (game/vote)         [router.push]
+		→ Reveal (next round)    [router.replace — not push, prevents back-stack buildup]
+		→ Home                   [router.replace]
   → Leaderboard                  [router.push]
-    → Back                       [router.back()]
+	→ Back                       [router.back()]
 ```
 
 All game screens use `router.replace` when going to the next round to prevent a growing navigation stack.
